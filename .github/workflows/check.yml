@@ -1,0 +1,29 @@
+name: Contrôle des contenus
+
+on:
+  pull_request:
+    paths:
+      - "content/**"
+      - "images/**"
+  workflow_dispatch:
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Lignes rouges et format
+        run: python3 tools/lint.py content/*.json
+      - name: Une image par slide
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          bad = False
+          for f in sorted(pathlib.Path("content").glob("*.json")):
+              post = json.loads(f.read_text(encoding="utf-8"))
+              n = len(list(pathlib.Path("images", post["id"]).glob("*.jpg")))
+              if n != len(post["slides"]):
+                  print(f"::error file={f}::{n} images pour {len(post['slides'])} slides")
+                  bad = True
+          sys.exit(1 if bad else 0)
+          PY

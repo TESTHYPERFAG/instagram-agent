@@ -1,0 +1,68 @@
+name: Générer la semaine
+
+on:
+  schedule:
+    # dimanche 08:00 UTC
+    - cron: "0 8 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r tools/requirements.txt
+
+      - name: Calculer les dates de la semaine à venir
+        id: dates
+        run: |
+          # lundi, mercredi, vendredi, dimanche prochains
+          echo "d1=$(date -d 'next monday' +%F)" >> "$GITHUB_OUTPUT"
+          echo "d2=$(date -d 'next monday + 2 days' +%F)" >> "$GITHUB_OUTPUT"
+          echo "d3=$(date -d 'next monday + 4 days' +%F)" >> "$GITHUB_OUTPUT"
+          echo "d4=$(date -d 'next monday + 6 days' +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: Claude rédige les carrousels
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Lis le fichier prompts/generation.md et applique-le à la lettre.
+            Dates de publication à utiliser, dans cet ordre : ${{ steps.dates.outputs.d1 }}, ${{ steps.dates.outputs.d2 }}, ${{ steps.dates.outputs.d3 }}, ${{ steps.dates.outputs.d4 }}.
+            Écris un fichier JSON par carrousel dans content/ (nom = id + .json).
+            Ne crée ni image ni autre fichier. Ne pose aucune question.
+          claude_args: >-
+            --max-turns 30
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(python3 tools/lint.py:*)"
+
+      - name: Contrôle des lignes rouges
+        run: python3 tools/lint.py content/*.json
+
+      - name: Générer les images
+        run: python3 tools/render.py
+
+      - name: Texte de la pull request
+        run: python3 tools/pr_body.py > "$RUNNER_TEMP/pr_body.md"
+
+      - name: Ouvrir la pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: semaine-${{ steps.dates.outputs.d1 }}
+          title: "Lot du ${{ steps.dates.outputs.d1 }} au ${{ steps.dates.outputs.d4 }}"
+          commit-message: "Lot du ${{ steps.dates.outputs.d1 }}"
+          body-path: ${{ runner.temp }}/pr_body.md
+          add-paths: |
+            content/**
+            images/**
