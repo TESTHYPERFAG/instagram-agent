@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-14-comprendre-hyperphagie-boulimique",
+  "date": "2026-12-14",
+  "theme": "Comprendre l'hyperphagie boulimique",
+  "type": "educatif",
+  "slides": [
+    "L'hyperphagie boulimique : un vrai trouble, pas un manque de volonté",
+    "C'est un trouble du comportement alimentaire. Il touche la santé mentale autant que la santé physique.",
+    "Il s'accompagne souvent de souffrance, de honte et d'un sentiment de perdre le contrôle.",
+    "Ce n'est ni un caprice, ni un défaut de caractère, ni un choix.",
+    "Des professionnels savent accompagner ce trouble. Demander de l'aide est possible, à ton rythme.",
+    "Tu n'es pas seul·e. Tu peux en parler à un service d'écoute. Anorexie Boulimie Info Écoute : 09 69 32 59 00"
+  ],
+  "caption": "L'hyperphagie boulimique est un trouble de santé, pas une question de volonté.\nSi tu te reconnais, tu peux en parler à un professionnel ou à un service d'écoute.\nEnregistre ce carrousel pour y revenir.",
+  "hashtags": ["#TCA", "#hyperphagieboulimique", "#santémentale", "#déstigmatisation", "#soutien"],
+  "sources": ["https://www.ffab.fr/", "à vérifier : définition détaillée sur HAS / Inserm / sante.fr (non vérifiée pendant cette session)"],
+  "relecture": "Le contenu reste volontairement général : les pages HAS et FFAB consultées n'ont pas permis de vérifier de définition précise, donc aucune statistique ni affirmation médicale n'est écrite. IMPORTANT : le numéro imposé par le prompt et le lint (09 69 32 59 00) diffère de celui affiché sur la page ffab.fr/trouver-de-l-aide/permanence-telephonique (0810 037 037, créneaux limités). À confirmer avant publication ; le lint n'a pas été modifié. Écriture inclusive « seul·e » à valider."
+}
