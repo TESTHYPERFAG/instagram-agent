@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-16-suivi-pluridisciplinaire",
+  "date": "2026-12-16",
+  "theme": "L'intérêt d'un suivi pluridisciplinaire",
+  "type": "educatif",
+  "slides": [
+    "Pourquoi un suivi à plusieurs professionnels peut aider",
+    "Un trouble alimentaire touche plusieurs dimensions : le corps, les émotions, les relations.",
+    "C'est pourquoi des professionnels de différents métiers peuvent travailler ensemble autour de toi.",
+    "Le médecin traitant est souvent une première porte d'entrée pour en parler.",
+    "Chaque parcours est personnel. Il avance à ton rythme, avec des pauses possibles.",
+    "Demander de l'aide est un pas courageux. Anorexie Boulimie Info Écoute : 09 69 32 59 00"
+  ],
+  "caption": "Un trouble alimentaire se soigne rarement seul·e.\nUn suivi à plusieurs professionnels peut apporter un appui complet.\nTu peux commencer par en parler à ton médecin traitant.",
+  "hashtags": ["#TCA", "#suivi", "#santémentale", "#demanderdelaide", "#hyperphagieboulimique"],
+  "sources": ["https://www.ffab.fr/", "à vérifier : recommandation HAS « Boulimie et hyperphagie boulimique : repérage et réponse de premier recours » (page consultée, texte non obtenu)"],
+  "relecture": "Idée de suivi pluridisciplinaire appuyée seulement par la mention générale du site FFAB (spécialistes du dépistage, du diagnostic et de la prise en charge). Le rôle du médecin traitant comme porte d'entrée n'a pas pu être confirmé dans la recommandation HAS : à vérifier ou retirer la slide 4. Aucune promesse de résultat, aucun nom de professionnel précis ni de traitement. Même point d'attention sur le numéro d'aide : 09 69 32 59 00 (imposé) vs 0810 037 037 sur ffab.fr."
+}
